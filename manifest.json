@@ -1,0 +1,11 @@
+{
+  "name": "ManasXair",
+  "short_name": "ManasXair",
+  "description": "Your personal music space by MATANGI APPS.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#090b14",
+  "theme_color": "#090b14"
+}
