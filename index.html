@@ -24,10 +24,34 @@ button,.upload{border:0;border-radius:11px;padding:11px 15px;background:linear-g
 footer{text-align:center;color:#68728a;font-size:10px;padding:20px}
 @media(max-width:800px){.layout{grid-template-columns:1fr}.two{grid-template-columns:1fr 1fr}.playerinner{grid-template-columns:1fr auto}.progress{grid-column:1/-1;width:100%;justify-self:stretch}.pill{display:none}}
 @media(max-width:460px){.two{grid-template-columns:1fr}.three{grid-template-columns:1fr 1fr}.panel{padding:15px}.nav{margin-right:-16px}.hero{padding-top:14px}}
+
+/* Neonfield-inspired ManasXair theme */
+:root{color-scheme:dark;--bg:#07070b;--panel:#101014;--panel2:#18171d;--muted:#aaa7b4;--text:#f8f7f2;--accent:#b7ff00;--line:#29252e;--good:#b7ff00}
+body{background:radial-gradient(ellipse at 8% 20%,#40590099 0,transparent 34%),radial-gradient(ellipse at 88% 46%,#71004f70 0,transparent 32%),radial-gradient(ellipse at 50% 100%,#15121c 0,transparent 45%),#07070b;color:var(--text);font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+header{background:#08080be8;border-bottom:1px solid #ffffff12;padding:17px clamp(18px,4vw,54px)}
+.brand{font-size:23px;letter-spacing:-1px;color:#f4f2ed}.brand .logo{display:none}
+.pill{border-color:#b7ff0050;color:#c9ff64;background:#b7ff000d}
+main{max-width:1320px;padding-top:34px}.hero{text-align:center;padding:clamp(50px,9vw,120px) 0 40px}.eyebrow{display:inline-block;border:1px solid #b7ff0070;border-radius:30px;padding:9px 22px;color:#caff62;letter-spacing:5px;font-size:11px}
+.hero h1{font-size:clamp(46px,9.2vw,112px);line-height:.98;letter-spacing:-.065em;font-weight:850;max-width:1050px;margin:34px auto 22px;text-wrap:balance}
+.hero p{font-size:clamp(15px,2vw,22px);line-height:1.7;color:#aaa6b2;max-width:760px;margin:24px auto}
+.nav{justify-content:center;border:0;gap:10px;padding:12px 0 25px}.nav button,.mode button{border-radius:30px;padding:12px 22px;background:#0d0c11;border:1px solid #302b35;color:#a7a2b0;font-size:12px;letter-spacing:1px;text-transform:uppercase}
+.nav button.active,.mode button.active{background:#b7ff00;color:#090a05;border-color:#b7ff00;box-shadow:0 0 26px #b7ff0066}
+.layout{gap:22px}.panel{background:linear-gradient(145deg,#141319ef,#0e0d12f2);border:1px solid #ffffff16;border-radius:22px;box-shadow:0 18px 70px #0005;padding:23px}.panel h2{font-size:19px;letter-spacing:-.4px}.sub{color:#a5a0ad}
+input,textarea,select{background:#0a090e;border:1px solid #39333f;border-radius:13px;color:#f6f3f7}input:focus,textarea:focus,select:focus{border-color:#b7ff00;box-shadow:0 0 0 2px #b7ff001c}
+button,.upload{background:#b7ff00;color:#090a05;border-radius:30px;font-weight:850;letter-spacing:.3px;box-shadow:0 0 22px #b7ff002b}
+.secondary,.ghost,.toolgrid button{background:#1b1920;border:1px solid #37313c;color:#e5e1eb;box-shadow:none}
+.secondary:hover,.ghost:hover,.toolgrid button:hover{border-color:#b7ff00;color:#d7ff84}
+.toolgrid button{border-radius:14px;text-transform:none;letter-spacing:0}
+.notice{background:#b7ff000d;border:1px solid #b7ff0050;color:#d7f99a;border-radius:14px}
+.range input,.progress input{accent-color:#b7ff00}.check input{accent-color:#b7ff00}
+.player{background:#0d0c11f2;border-top:1px solid #ffffff20;backdrop-filter:blur(22px)}
+.controls button#play{background:#b7ff00;color:#080900;box-shadow:0 0 22px #b7ff0060}.controls button.secondary{background:#211e26;color:#f5f1f7}
+.cover{background:linear-gradient(135deg,#b7ff00,#4c7800);color:#101000}.toast{background:#1d1a22;border-color:#b7ff00;color:#efffd2}footer{color:#77717e}
+@media(max-width:800px){.hero{padding:52px 0 26px}.hero h1{font-size:clamp(43px,12vw,72px)}.nav{justify-content:flex-start}.panel{padding:17px}}
 </style></head><body>
 <header><div class="brand"><div class="logo">♫</div>ManasXair</div><span class="pill">AI MUSIC STUDIO · MATANGI APPS</span></header>
 <main>
-<section class="hero"><div class="eyebrow">Your creative soundspace</div><h1>Make the sound<br>only you can imagine.</h1><p>Create song concepts, shape lyrics and styles, remix your own audio, and manage your music in one studio.</p></section>
+<section class="hero"><div class="eyebrow">AI MUSIC STUDIO</div><h1>Sound that moves.<br><span style="background:linear-gradient(90deg,#b7ff00 0%,#20f0c0 48%,#ff42b6 100%);-webkit-background-clip:text;background-clip:text;color:transparent">A fluorescent soul.</span></h1><p>Turn an idea into a soundscape. Shape lyrics, explore styles, and build your next track in one creative studio.</p></section>
 <nav class="nav" aria-label="Main navigation">
 <button class="active" data-tab="create">✦ Create</button><button data-tab="sounds">◉ Sounds</button><button data-tab="library">♫ Library</button><button data-tab="studio">▥ Studio</button>
 </nav>
