@@ -48,12 +48,27 @@ button,.upload{background:#b7ff00;color:#090a05;border-radius:30px;font-weight:8
 .controls button#play{background:#b7ff00;color:#080900;box-shadow:0 0 22px #b7ff0060}.controls button.secondary{background:#211e26;color:#f5f1f7}
 .cover{background:linear-gradient(135deg,#b7ff00,#4c7800);color:#101000}.toast{background:#1d1a22;border-color:#b7ff00;color:#efffd2}footer{color:#77717e}
 @media(max-width:800px){.hero{padding:52px 0 26px}.hero h1{font-size:clamp(43px,12vw,72px)}.nav{justify-content:flex-start}.panel{padding:17px}}
+
+/* Neonfield visual direction */
+:root{--bg:#07070b;--panel:#101014;--panel2:#18171d;--muted:#aaa7b4;--text:#f8f7f2;--accent:#b7ff00;--line:#29252e}
+body{background:radial-gradient(ellipse at 8% 20%,#40590099 0,transparent 34%),radial-gradient(ellipse at 88% 46%,#71004f70 0,transparent 32%),#07070b;color:var(--text)}
+header,.player{background:#0d0c11ed;border-color:#ffffff20}
+.hero{text-align:center;padding:70px 0 38px}.eyebrow{color:#caff62;letter-spacing:4px}
+.hero h1{font-size:clamp(40px,8vw,88px);letter-spacing:-.06em}
+.nav{justify-content:center;border:0}.nav button,.mode button{border-radius:30px;background:#0d0c11;border:1px solid #302b35;text-transform:uppercase;letter-spacing:1px}
+.nav button.active,.mode button.active{background:#b7ff00;color:#090a05;border-color:#b7ff00;box-shadow:0 0 24px #b7ff0066}
+.panel{background:linear-gradient(145deg,#141319ef,#0e0d12f2);border-color:#ffffff16;border-radius:22px}
+input,textarea,select{background:#0a090e;border-color:#39333f}input:focus,textarea:focus,select:focus{border-color:#b7ff00}
+button,.upload{background:#b7ff00;color:#090a05;border-radius:30px;font-weight:850}
+.secondary,.ghost,.toolgrid button{background:#1b1920;border:1px solid #37313c;color:#e5e1eb;box-shadow:none}
+.notice{background:#b7ff000d;border:1px solid #b7ff0050;color:#d7f99a}
+.controls button#play{background:#b7ff00;color:#080900}
 </style></head><body>
 <header><div class="brand"><div class="logo">♫</div>ManasXair</div><span class="pill">AI MUSIC STUDIO · MATANGI APPS</span></header>
 <main>
 <section class="hero"><div class="eyebrow">AI MUSIC STUDIO</div><h1>Sound that moves.<br><span style="background:linear-gradient(90deg,#b7ff00 0%,#20f0c0 48%,#ff42b6 100%);-webkit-background-clip:text;background-clip:text;color:transparent">A fluorescent soul.</span></h1><p>Turn an idea into a soundscape. Shape lyrics, explore styles, and build your next track in one creative studio.</p></section>
 <nav class="nav" aria-label="Main navigation">
-<button class="active" data-tab="create">✦ Create</button><button data-tab="sounds">◉ Sounds</button><button data-tab="library">♫ Library</button><button data-tab="studio">▥ Studio</button>
+<button class="active" data-tab="create">✦ Create</button><button data-tab="sounds">◉ Sounds</button><button data-tab="library">♫ Library</button><button data-tab="studio">▥ Studio</button><button data-tab="voice">🎤 Voice & Karaoke</button><button data-tab="youtube">▶ YouTube</button>
 </nav>
 <section id="create" class="tab">
 <div class="layout"><div>
@@ -98,12 +113,40 @@ button,.upload{background:#b7ff00;color:#090a05;border-radius:30px;font-weight:8
 <section id="studio" class="tab" hidden><div class="panel"><h2>ManasXair Studio</h2><p class="sub">A production workspace for arranging, editing and exporting music.</p><div class="toolgrid">
 <button data-tool="Timeline editor">▥ Timeline editor<small>Arrange audio and MIDI</small></button><button data-tool="Crop and fade">✂ Crop & fade<small>Trim and fade clips</small></button><button data-tool="Track mixer">🎚 Track mixer<small>Volume and pan controls</small></button><button data-tool="Effects rack">✧ Effects rack<small>EQ, reverb, delay, compression</small></button><button data-tool="Automation">⌁ Automation<small>Shape changes over time</small></button><button data-tool="MIDI editor">♫ MIDI editor<small>Program notes and parts</small></button><button data-tool="Export stems">⇩ Export stems<small>Download separated tracks</small></button><button data-tool="Collaboration">◎ Collaboration<small>Share a creative workspace</small></button>
 </div><div class="notice">Studio controls are shown as the product roadmap. Full multitrack editing, stem export and collaboration need a connected audio engine and backend.</div></div></section>
+
+<section id="voice" class="tab" hidden>
+<div class="panel"><h2>Voice clone → Karaoke</h2><p class="sub">Create a vocal style profile from a voice you own or have explicit permission to use, then prepare karaoke versions of your songs.</p>
+<div class="two"><div><label class="field" for="voiceSample">Voice sample</label><input id="voiceSample" type="file" accept="audio/*"><p class="status" id="voiceSampleName">Upload a clean sample of the permitted voice.</p></div><div><label class="field" for="songForKaraoke">Song to process</label><input id="songForKaraoke" type="file" accept="audio/*"><p class="status" id="songName">Choose the song you have rights to process.</p></div></div>
+<label class="check"><input type="checkbox" id="voiceConsent"> I own this voice or have explicit permission from the voice owner to create and use this voice model.</label>
+<label class="check"><input type="checkbox" id="songRights"> I own this recording or have permission to modify it.</label>
+<div class="two"><div><label class="field" for="voiceMode">Voice workflow</label><select id="voiceMode"><option value="voice_to_karaoke">Use voice profile for karaoke guide vocals</option><option value="voice_conversion">Convert vocals to permitted voice</option><option value="vocal_removal">Remove vocals / create instrumental</option><option value="acapella">Extract vocals / acapella</option><option value="backing">Create backing track</option></select></div><div><label class="field" for="karaokeStyle">Output</label><select id="karaokeStyle"><option>Karaoke instrumental</option><option>Guide vocal + instrumental</option><option>New vocal performance</option><option>Acapella vocal</option><option>Separate stems</option></select></div></div>
+<label class="field" for="voiceNotes">Voice / processing instructions</label><textarea id="voiceNotes" placeholder="Natural singing, preserve original melody, gentle vibrato..."></textarea>
+<div class="actions"><button id="prepareVoice">Prepare voice job</button><button class="secondary" id="downloadVoiceJob">Download job brief</button></div>
+<textarea id="voiceJob" readonly placeholder="Your voice and karaoke job brief appears here…"></textarea>
+<div class="notice">Voice cloning, vocal removal and stem separation require a connected audio-processing backend. This page only prepares the job; it does not clone or remove voices yet. Only use voices with the owner's explicit permission.</div>
+</div></section>
+<section id="youtube" class="tab" hidden>
+<div class="panel"><h2>Add music with a YouTube link</h2><p class="sub">Paste a YouTube video link to preview it inside ManasXair and keep it with your project notes.</p>
+<label class="field" for="youtubeUrl">YouTube URL</label><input id="youtubeUrl" type="url" placeholder="https://www.youtube.com/watch?v=…">
+<div class="actions"><button id="loadYoutube">Load YouTube preview</button><button class="secondary" id="clearYoutube">Clear</button></div>
+<div id="youtubePreview" style="margin-top:16px"></div><p class="status" id="youtubeStatus">Playback uses the official YouTube embed. ManasXair does not download or extract YouTube audio.</p>
+<div class="notice">To use a track in a generated song, upload an audio file you own or are licensed to use, or use music supplied through an authorized provider API. A YouTube link is for preview/reference, not audio ripping.</div>
+</div></section>
 <footer>ManasXair · Built by MATANGI APPS · Independent product, not affiliated with Suno.</footer>
 </main>
 <div class="player"><div class="playerinner"><div class="now"><strong id="nowTitle">Nothing playing</strong><small id="nowSub">Add a track in your Library</small></div><div class="controls"><button class="secondary" id="prev">↶</button><button id="play">▶</button><button class="secondary" id="next">↷</button></div><div class="progress"><span id="elapsed">0:00</span><input id="seek" type="range" min="0" max="100" value="0"><span id="duration">0:00</span></div></div></div>
 <div class="toast" id="toast" role="status"></div><audio id="audio"></audio>
 <script>
-const $=id=>document.getElementById(id);let mode='simple',tracks=[],current=-1,recorder=null,chunks=[];
+const $=id=>document.getElementById(id);
+$('voiceSample').onchange=e=>$('voiceSampleName').textContent=e.target.files[0]?.name||'No voice sample selected';
+$('songForKaraoke').onchange=e=>$('songName').textContent=e.target.files[0]?.name||'No song selected';
+let voiceJobData=null;
+$('prepareVoice').onclick=()=>{if(!$('voiceConsent').checked)return toast('Confirm permission to use the voice first.');if(!$('songRights').checked)return toast('Confirm rights to process this song first.');if(!$('voiceSample').files[0]&&$('voiceMode').value!=='vocal_removal')return toast('Choose a voice sample first.');if(!$('songForKaraoke').files[0])return toast('Choose a song first.');voiceJobData={product:'ManasXair',task:$('voiceMode').value,output:$('karaokeStyle').value,voice_sample:$('voiceSample').files[0]?.name||null,song_file:$('songForKaraoke').files[0].name,permission_confirmed:true,song_rights_confirmed:true,instructions:$('voiceNotes').value,created_at:new Date().toISOString()};$('voiceJob').value=JSON.stringify(voiceJobData,null,2);toast('Voice / karaoke job brief prepared. Backend connection required to process audio.')};
+$('downloadVoiceJob').onclick=()=>{if(!voiceJobData)return toast('Prepare a voice job first.');let a=document.createElement('a'),u=URL.createObjectURL(new Blob([JSON.stringify(voiceJobData,null,2)],{type:'application/json'}));a.href=u;a.download='manasxair-voice-karaoke-job.json';a.click();URL.revokeObjectURL(u)};
+function youtubeId(raw){try{let u=new URL(raw);if(u.hostname==='youtu.be')return u.pathname.slice(1).split('/')[0];if(u.hostname.endsWith('youtube.com')){if(u.pathname==='/watch')return u.searchParams.get('v');let m=u.pathname.match(/^\/(embed|shorts)\/([^/?]+)/);return m?m[2]:null}}catch(e){}return null}
+$('loadYoutube').onclick=()=>{let id=youtubeId($('youtubeUrl').value.trim());if(!id||! /^[a-zA-Z0-9_-]{11}$/.test(id))return toast('Enter a valid YouTube video link.');let frame=document.createElement('iframe');frame.width='100%';frame.height='315';frame.style.border='0';frame.style.borderRadius='14px';frame.allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';frame.allowFullscreen=true;frame.referrerPolicy='strict-origin-when-cross-origin';frame.src='https://www.youtube-nocookie.com/embed/'+id;$('youtubePreview').replaceChildren(frame);$('youtubeStatus').textContent='YouTube preview loaded. Playback is provided by YouTube.'};
+$('clearYoutube').onclick=()=>{$('youtubeUrl').value='';$('youtubePreview').replaceChildren();$('youtubeStatus').textContent='Preview cleared.'};
+let mode='simple',tracks=[],current=-1,recorder=null,chunks=[];
 function toast(s){const t=$('toast');t.textContent=s;t.style.display='block';clearTimeout(window._toastTimer);window._toastTimer=setTimeout(()=>t.style.display='none',3600)}
 document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-tab]').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('.tab').forEach(x=>x.hidden=x.id!==b.dataset.tab)});
 document.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>{mode=b.dataset.mode;document.querySelectorAll('[data-mode]').forEach(x=>x.classList.toggle('active',x===b));$('advancedFields').hidden=mode!=='advanced';$('simpleFields').hidden=mode==='advanced'});
