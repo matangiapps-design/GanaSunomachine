@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: manasxair-audio-api
+    runtime: docker
+    dockerfilePath: ./backend/Dockerfile
+    dockerContext: .
+    plan: starter
+    healthCheckPath: /health
+    envVars:
+      - key: CORS_ORIGINS
+        value: https://matangiapps-design.github.io
+      - key: MAX_UPLOAD_MB
+        value: "100"
